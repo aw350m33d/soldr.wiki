@@ -1,6 +1,6 @@
-## Local run
+# Local run
 
-### Prerequisites
+## Prerequisites
 
 - [docker-ce](https://docs.docker.com/engine/installation)
 - [docker-compose](https://docs.docker.com/compose)
@@ -14,7 +14,7 @@
 - [minio client](https://docs.min.io/minio/baremetal/reference/minio-mc.html)
     - Note: better install as `mcli` due to [conflict](https://github.com/minio/mc/blob/RELEASE.2018-01-18T21-18-56Z/CONFLICT.md)
 
-#### Example: Ubuntu 22.04
+## Example: Ubuntu 22.04
 
 ```bash
 sudo apt update
@@ -40,7 +40,7 @@ usermod -aG docker "$USER"
 newgrp docker
 ```
 
-### Configure environment
+## Configure environment
 
 Setup an environment configuration:
 
@@ -48,7 +48,7 @@ Setup an environment configuration:
 cp .env.template .env
 ```
 
-### First run
+## First run
 
 Soldr require prepared DB schema and additional data stored in S3 for proper initialization. Pull dependencies and start MySQL and Minio servers for simplicity using docker.
 
@@ -126,7 +126,7 @@ And finally, upload SOLDR modules to local storage:
 docker compose up -d modules
 ```
 
-### First login and validation of the setup
+## First login and validation of the setup
 
 Open [`http://localhost`](http://localhost) in a browser. Follow the login process and use default credentials:  `admin` / `admin`.
 
@@ -152,3 +152,31 @@ Then click on `Send data` button and check the log right below - it should conta
 ```
 
 Congratulations! The setup of the Soldr project is done, it is fully functioning and ready for you to dig into the wilderness of the Endpoint Detection and Response!
+
+## Clean up the project
+
+Remove all build files and other security keys:
+
+**Attention**: Removing of crypto configuration and keys will lead to communication breakage for already stored modules and running agents after rebuild the server components.
+
+```bash
+make clean-all
+```
+
+Only artefacts from build directory (golang services binaries):
+
+```bash
+make clean-build
+```
+
+Only artefacts from web directory (node-modules and result of building frontend):
+
+```bash
+make clean-web
+```
+
+Dangerous step to remove security files (use it in edge case):
+
+```bash
+make clean-sec
+```
